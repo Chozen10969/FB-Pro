@@ -22,12 +22,28 @@
 <footer class="bottom">FB Pro Creator Studio • Versi awal dashboard • Integrasi Facebook belum diaktifkan</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);let ideas=[{title:"🐈 Si Oyen Sok Pintar",desc:"Draft naskah • 15 detik"}];let ready=1,published=0;
-function update(){ $("count").textContent=ideas.length;$("ready").textContent=ready;$("published").textContent=published;$("contentList").innerHTML=ideas.map(x=>'<div class="item"><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.desc)+'</small></div>').join("");}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("newIdea").onclick=()=>$("ideaTitle").focus();
-$("saveIdea").onclick=()=>{let title=$("ideaTitle").value.trim(),desc=$("ideaDesc").value.trim();if(!title){alert("Isi judul ide terlebih dahulu.");return;}ideas.push({title:"💡 "+title,desc:desc||"Ide baru"});$("ideaTitle").value="";$("ideaDesc").value="";update();};
-$("copyScript").onclick=async()=>{await navigator.clipboard.writeText($("script").textContent);$("copyScript").textContent="Tersalin ✓";};
-$("copyAll").onclick=async()=>{await navigator.clipboard.writeText($("caption").value+"\n\n"+$("hashtags").value);$("copyAll").textContent="Tersalin ✓";};
-$("markReady").onclick=()=>{ready=Math.max(ready,1);alert("Konten ditandai siap diproduksi. Video belum dibuat atau dipublikasikan.");update();};
+const $=id=>document.getElementById(id);
+const starter={title:"🐈 Si Oyen Sok Pintar",desc:"Draft naskah • 15 detik",status:"Siap diproduksi"};
+let data;
+try{data=JSON.parse(localStorage.getItem("elcatoo-studio")||"null")}catch(e){data=null}
+if(!data||!Array.isArray(data.ideas))data={ideas:[starter],caption:$("caption").value,hashtags:$("hashtags").value};
+let ideas=data.ideas,ready=ideas.filter(x=>x.status==="Siap diproduksi").length,published=ideas.filter(x=>x.status==="Dipublikasikan").length;
+function persist(){try{localStorage.setItem("elcatoo-studio",JSON.stringify({ideas,caption:$("caption").value,hashtags:$("hashtags").value}))}catch(e){console.warn("Penyimpanan lokal tidak tersedia",e)}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function update(){
+ ready=ideas.filter(x=>x.status==="Siap diproduksi").length;
+ published=ideas.filter(x=>x.status==="Dipublikasikan").length;
+ $("count").textContent=ideas.length;$("ready").textContent=ready;$("published").textContent=published;
+ $("contentList").innerHTML=ideas.map((x,i)=>'<div class="item"><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.desc||"Ide baru")+' • '+escapeHtml(x.status||"Draft")+'</small><div class="actions" style="margin-top:8px"><button class="btn secondary" data-ready="'+i+'" style="padding:6px 9px;font-size:12px">Siap produksi</button><button class="btn secondary" data-delete="'+i+'" style="padding:6px 9px;font-size:12px">Hapus</button></div></div>').join("");
+ $("contentList").querySelectorAll("[data-ready]").forEach(b=>b.onclick=()=>{ideas[Number(b.dataset.ready)].status="Siap diproduksi";persist();update()});
+ $("contentList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.delete);if(confirm("Hapus ide ini?")){ideas.splice(i,1);persist();update()}});
+}
+$("caption").value=data.caption||$("caption").value;$("hashtags").value=data.hashtags||$("hashtags").value;
+$("newIdea").onclick=()=>{$("ideaTitle").focus();$("ideaTitle").scrollIntoView({behavior:"smooth",block:"center"})};
+$("saveIdea").onclick=()=>{const title=$("ideaTitle").value.trim(),desc=$("ideaDesc").value.trim();if(!title){alert("Isi judul ide terlebih dahulu.");$("ideaTitle").focus();return}ideas.push({title:"💡 "+title,desc:desc||"Ide baru",status:"Draft"});$("ideaTitle").value="";$("ideaDesc").value="";persist();update()};
+$("copyScript").onclick=async()=>{try{await navigator.clipboard.writeText($("script").textContent);$("copyScript").textContent="Tersalin ✓"}catch(e){alert("Salin teks naskah secara manual dari kotak naskah.")}};
+$("copyAll").onclick=async()=>{try{await navigator.clipboard.writeText($("caption").value+"\n\n"+$("hashtags").value);$("copyAll").textContent="Tersalin ✓"}catch(e){alert("Fitur salin tidak tersedia di browser ini.")}};
+$("caption").addEventListener("input",persist);$("hashtags").addEventListener("input",persist);
+$("markReady").onclick=()=>{if(ideas.length){ideas[0].status="Siap diproduksi";persist();update();alert("Konten ditandai siap diproduksi. Video belum dibuat atau dipublikasikan.")}};
+update();
 </script></body></html>
