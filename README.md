@@ -1,27 +1,23 @@
 # FB Pro Creator Studio
 
-Workspace khusus untuk membantu membuat, menyiapkan, dan mengelola konten Facebook Reels.
+Dashboard awal untuk merencanakan konten Facebook Pro/Reels, berfokus pada video hiburan karakter hewan.
 
-## Tujuan
+## Menjalankan
+Buka `index.html` di browser. Tidak memerlukan instalasi atau API key.
 
-- Menyusun ide, naskah, caption, dan hashtag untuk Reels.
-- Menyiapkan alur produksi video pendek, termasuk karakter hewan seperti Si Oyen.
-- Mengelola kalender dan status konten.
-- Menyiapkan integrasi publikasi ke Facebook Page melalui Meta API resmi, setelah konfigurasi aplikasi dan izin diselesaikan.
-- Memisahkan proyek ini dari My UMKM.
+## Fitur versi awal
+- Dashboard ringkas konten.
+- Contoh konsep video “Si Oyen Sok Pintar”.
+- Naskah, caption, dan hashtag yang bisa disalin.
+- Form sederhana untuk menambahkan ide konten (data tersimpan sementara di halaman).
 
-## Tahapan pembangunan
+## Tahap berikutnya
+- Simpan ide secara persisten.
+- Generator naskah/caption/hashtag.
+- Kalender konten dan alur aset video.
+- Integrasi Meta resmi untuk Facebook Page setelah konfigurasi aplikasi dan izin diverifikasi.
 
-1. Dashboard dan pengelolaan ide/naskah konten.
-2. Generator naskah, caption, dan hashtag.
-3. Alur aset video dan pemeriksaan sebelum publikasi.
-4. Integrasi Meta untuk Facebook Page dengan kredensial aman.
-5. Evaluasi dukungan API untuk profil Facebook dengan Mode Profesional; jangan menganggap publikasi otomatis ke profil tersedia sebelum diverifikasi.
-
-## Keamanan
-
+## Catatan keamanan
 Jangan simpan password Facebook, access token, App Secret, atau API key di source code. Gunakan GitHub Actions Secrets atau penyimpanan rahasia server.
 
-## Status awal
-
-Repository sudah disiapkan sebagai private repository. Fitur AI, rendering video, penjadwalan, dan publikasi belum aktif pada tahap awal ini.
+Versi ini belum terhubung ke Facebook/Meta dan belum membuat atau mengunggah video otomatis. Dukungan publikasi ke profil Facebook dengan Mode Profesional perlu diverifikasi secara terpisah.
