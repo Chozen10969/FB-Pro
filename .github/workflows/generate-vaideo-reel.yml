@@ -1,0 +1,94 @@
+name: Generate EL Catoo Reel with Vaideo
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Deskripsi video (bahasa Indonesia)"
+        required: true
+        type: string
+        default: "Buat video komedi animasi 3D vertikal 9:16 berdurasi tepat sekitar 15 detik untuk Facebook Reels EL Catoo. Karakter utama kucing oren gembul bernama Oyen yang sok pintar. Adegan: Oyen melihat ikan di atas meja, diam-diam mencoba mencurinya, pemilik memergoki dan bertanya sedang apa, Oyen pura-pura tidak bersalah padahal ikan masih terlihat di mulutnya, lalu kabur. Nuansa lucu, ekspresi wajah sangat jelas, gerakan halus, visual cerah, tanpa teks yang salah eja. Narasi dan subtitle bahasa Indonesia."
+      duration:
+        description: "Durasi video dalam detik"
+        required: true
+        type: choice
+        options:
+          - "15"
+          - "30"
+          - "45"
+          - "60"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate video with Vaideo API
+        env:
+          VAIDEO_API_KEY: ${{ secrets.VAIDEO_API_KEY }}
+          PROMPT: ${{ inputs.prompt }}
+          DURATION: ${{ inputs.duration }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          (async () => {
+            if (!process.env.VAIDEO_API_KEY) throw new Error('Secret VAIDEO_API_KEY belum tersedia. Periksa Settings > Secrets and variables > Actions.');
+            const headers = {
+              'Authorization': `Bearer ${process.env.VAIDEO_API_KEY}`,
+              'Content-Type': 'application/json'
+            };
+            const create = await fetch('https://app2.vaideo.org/api/v1/videos', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                prompt: process.env.PROMPT,
+                duration_sec: Number(process.env.DURATION),
+                aspect_ratio: '9:16',
+                language: 'id',
+                subtitles: true
+              })
+            });
+            const first = await create.json();
+            if (!create.ok) throw new Error(`Vaideo create gagal (HTTP ${create.status}): ${JSON.stringify(first).slice(0, 1200)}`);
+            if (!first.id) throw new Error('Respons Vaideo tidak berisi video ID: ' + JSON.stringify(first));
+            console.log('Video dibuat. ID:', first.id, 'Status:', first.status);
+            let video = first;
+            const deadline = Date.now() + 15 * 60 * 1000;
+            while (['queued', 'processing'].includes(video.status) && Date.now() < deadline) {
+              await sleep(20000);
+              const poll = await fetch(`https://app2.vaideo.org/api/v1/videos/${encodeURIComponent(first.id)}`, { headers });
+              video = await poll.json();
+              if (!poll.ok) throw new Error(`Gagal memeriksa status (HTTP ${poll.status}): ${JSON.stringify(video).slice(0, 1000)}`);
+              console.log('Status:', video.status, 'Progress:', video.progress ?? '—');
+            }
+            if (video.status !== 'completed' || !video.video_url) {
+              throw new Error(video.status === 'failed' ? 'Vaideo gagal: ' + JSON.stringify(video.error) : 'Waktu tunggu habis. Video mungkin masih diproses; jalankan pemeriksaan lagi dari dashboard Vaideo.');
+            }
+            const mp4 = await fetch(video.video_url);
+            if (!mp4.ok) throw new Error('Unduhan MP4 gagal: HTTP ' + mp4.status);
+            fs.writeFileSync('el-catoo-reel.mp4', Buffer.from(await mp4.arrayBuffer()));
+            const summary = [
+              '## EL Catoo Reel selesai dibuat',
+              '',
+              '- Video ID: `' + first.id + '`',
+              '- Status: completed',
+              '- Durasi aktual: ' + (video.duration_sec ?? '—') + ' detik',
+              '- Resolusi: ' + (video.resolution ?? '—') + 'p',
+              '- MP4 dilampirkan sebagai artifact bernama **el-catoo-reel**.',
+              '',
+              'Unduh MP4 melalui bagian **Artifacts** di halaman run GitHub Actions.'
+            ].join('\n');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
+      - name: Upload MP4 as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: el-catoo-reel
+          path: el-catoo-reel.mp4
+          if-no-files-found: error
+          retention-days: 7
