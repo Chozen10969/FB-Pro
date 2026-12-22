@@ -7,7 +7,7 @@ on:
         description: "Deskripsi video (bahasa Indonesia)"
         required: true
         type: string
-        default: "Buat video komedi animasi 3D vertikal 9:16 berdurasi tepat sekitar 15 detik untuk Facebook Reels EL Catoo. Karakter utama kucing oren gembul bernama Oyen yang sok pintar. Adegan: Oyen melihat ikan di atas meja, diam-diam mencoba mencurinya, pemilik memergoki dan bertanya sedang apa, Oyen pura-pura tidak bersalah padahal ikan masih terlihat di mulutnya, lalu kabur. Nuansa lucu, ekspresi wajah sangat jelas, gerakan halus, visual cerah, tanpa teks yang salah eja. Narasi dan subtitle bahasa Indonesia."
+        default: "Buat video cerita horor dan mistis sinematik vertikal 9:16 berdurasi 15 detik untuk Facebook Reels EL Catoo. Judul: Ketukan dari Kamar Kosong. Malam hari di lorong kos tua yang sunyi, terdengar tiga ketukan dari kamar yang sudah lama terkunci. Kamera perlahan mendekat, gagang pintu bergerak sendiri, lalu terdengar bisikan: 'Akhirnya kamu pulang.' Pintu terbuka dan ruangan tampak kosong. Pada detik terakhir, ponsel tokoh menyala menampilkan pesan dari nomor miliknya sendiri: 'Jangan menoleh.' Atmosfer mencekam, pencahayaan remang, suara ambience malam, plot twist kuat. Narasi dan subtitle bahasa Indonesia. Cerita fiksi, tanpa gore atau kekerasan grafis."
       duration:
         description: "Durasi video dalam detik"
         required: true
