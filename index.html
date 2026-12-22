@@ -2,48 +2,48 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131d"><title>FB Pro Studio</title>
+<meta name="theme-color" content="#10131d"><title>EL Catoo — Horor & Misteri</title>
 <style>
 :root{--bg:#0d1018;--panel:#171c28;--panel2:#202737;--text:#f4f5f8;--muted:#9ba5b7;--red:#ff4658;--gold:#e9bd68;--line:#2b3445;--green:#75d6a3}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38202b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:22px 18px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--red),#9c263a);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #ff465833}.brand strong{display:block;font-size:17px}.brand small{color:var(--muted)}.status{border:1px solid #315743;color:var(--green);border-radius:99px;padding:6px 10px;font-size:12px}.hero{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#202536,#171b27 65%,#30202a);position:relative;overflow:hidden}.hero:after{content:"🎬";position:absolute;right:24px;top:18px;font-size:74px;opacity:.12}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.8px}.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:8px 0}.hero p{color:#b7c0ce;max-width:600px;margin:0 0 18px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--red);color:white;font-weight:750}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 24px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:25px;margin-top:5px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}.workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card h3{font-size:15px;margin:0 0 12px}.idea{display:flex;gap:13px;align-items:flex-start}.thumb{width:76px;height:76px;flex:none;border-radius:14px;background:linear-gradient(145deg,#56352b,#d87a3e);display:grid;place-items:center;font-size:38px}.idea p{color:var(--muted);font-size:13px;margin:5px 0 10px}.tag{display:inline-block;border:1px solid #4b3b2c;color:var(--gold);padding:3px 8px;border-radius:20px;font-size:11px}.field{margin:12px 0}.field label{display:block;color:#b9c2d0;font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:#101520;color:var(--text);padding:11px;outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}.scripts{white-space:pre-wrap;color:#d5dbe5;font-size:13px;background:#101520;border:1px solid var(--line);padding:12px;border-radius:12px;min-height:90px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}.bottom{margin-top:22px;text-align:center;color:#748094;font-size:11px}@media(max-width:700px){.workspace{grid-template-columns:1fr}.hero{padding:22px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}.hero:after{font-size:55px;right:12px;top:14px}}
 </style>
 </head>
 <body><main class="app">
-<header class="top"><div class="brand"><div class="logo">🐾</div><div><strong>FB Pro Creator Studio</strong><small>Ruang kreatif Reels kamu</small></div></div><span class="status">● Studio aktif</span></header>
-<section class="hero"><div class="eyebrow">CREATIVE DASHBOARD</div><h1>Ide lucu jadi Reels yang menarik.</h1><p>Kelola ide, naskah, caption, dan hashtag konten Facebook Pro dalam satu tempat. Kita mulai dari karakter hewan yang menghibur!</p><button class="btn" id="newIdea">＋ Buat ide konten</button></section>
+<header class="top"><div class="brand"><div class="logo">👁️</div><div><strong>EL Catoo • Horor & Misteri</strong><small>Studio cerita seram Reels Indonesia</small></div></div><span class="status">● Studio aktif</span></header>
+<section class="hero"><div class="eyebrow">CREATIVE DASHBOARD</div><h1>Jangan tonton sendirian…</h1><p>Bangun kisah horor dan mistis pendek dengan misteri, suasana mencekam, dan plot twist di akhir. Cerita fiksi untuk hiburan.</p><button class="btn" id="newIdea">＋ Buat ide konten</button></section>
 <section class="stats"><div class="stat"><span>Ide tersimpan</span><b id="count">1</b></div><div class="stat"><span>Siap diproduksi</span><b id="ready">1</b></div><div class="stat"><span>Sudah dipublikasikan</span><b id="published">0</b></div></section>
-<div class="section-head"><h2>Studio konten</h2><span class="muted">Konten hewan lucu 🐱</span></div>
-<section class="workspace"><div class="card"><h3>🎥 Ide video unggulan</h3><div class="idea"><div class="thumb">🐈</div><div><b>Si Oyen Sok Pintar</b><p>Kucing oren ketahuan mencuri ikan, lalu pura-pura tidak bersalah sebelum kabur.</p><span class="tag">Komedi • 15 detik</span></div></div><div class="section-head"><h2 style="font-size:15px">Naskah video</h2><button class="btn secondary" id="copyScript">Salin naskah</button></div><div class="scripts" id="script">[0–3 detik] Oyen mengintai ikan di atas meja.
-[3–6 detik] Oyen mulai mengambil ikan diam-diam.
-[6–9 detik] Pemilik memergoki dan bertanya: “Oyen, kamu sedang apa?”
-[9–12 detik] Oyen memasang wajah polos, tetapi ikan masih terlihat di mulutnya.
-[12–15 detik] Oyen kabur! Teks layar: “Kalau bukan dia, siapa lagi? 😂”</div><div class="field"><label>Caption</label><textarea id="caption">Ketika ketahuan mencuri ikan, tapi masih berusaha terlihat tidak bersalah 😂🐟 Si Oyen memang punya seribu alasan!</textarea></div><div class="field"><label>Hashtag</label><input id="hashtags" value="#KucingOren #KucingLucu #HewanLucu #ReelsIndonesia #FacebookPro"></div><div class="actions"><button class="btn" id="copyAll">Salin caption + hashtag</button><button class="btn secondary" id="markReady">Tandai siap produksi</button></div></div>
-<aside class="card"><h3>🗂️ Daftar konten</h3><div id="contentList"><div class="item"><b>🐈 Si Oyen Sok Pintar</b><small>Draft naskah • 15 detik</small></div></div><div class="section-head"><h2 style="font-size:15px">Tambah ide baru</h2></div><div class="field"><label>Judul ide</label><input id="ideaTitle" placeholder="Contoh: Kucing takut timun"></div><div class="field"><label>Ringkasan cerita</label><textarea id="ideaDesc" placeholder="Ceritakan adegan lucunya..."></textarea></div><button class="btn secondary" style="width:100%" id="saveIdea">Simpan ide</button><p class="muted" style="margin-top:12px">Ide yang disimpan tersimpan di browser perangkat ini.</p></aside></section>
+<div class="section-head"><h2>Studio konten</h2><span class="muted">Cerita horor & mistis 👁️</span></div>
+<section class="workspace"><div class="card"><h3>👁️ Cerita unggulan</h3><div class="idea"><div class="thumb">🌫️</div><div><b>Ketukan dari Kamar Kosong</b><p>Setiap malam terdengar tiga ketukan dari kamar yang sudah lama dikunci. Malam ini, pintunya terbuka sendiri.</p><span class="tag">Horor misteri • 15 detik</span></div></div><div class="section-head"><h2 style="font-size:15px">Naskah video</h2><button class="btn secondary" id="copyScript">Salin naskah</button></div><div class="scripts" id="script">[0–3 detik] Lorong kos gelap. Terdengar tiga ketukan dari kamar kosong.
+[3–6 detik] Kamera mendekat. Gagang pintu bergerak perlahan.
+[6–9 detik] Suara berbisik: “Akhirnya kamu pulang…”
+[9–12 detik] Pintu terbuka sedikit. Tidak ada siapa-siapa di dalam.
+[12–15 detik] Ponsel tokoh menyala: pesan dari nomor sendiri, “Jangan menoleh.”</div><div class="field"><label>Caption</label><textarea id="caption">Katanya kamar itu sudah kosong selama bertahun-tahun… lalu siapa yang mengetuk dari dalam? 👁️</textarea></div><div class="field"><label>Hashtag</label><input id="hashtags" value="#CeritaHoror #KisahMisteri #CeritaMistis #HororIndonesia #ELCatoo #ReelsIndonesia"></div><div class="actions"><button class="btn" id="copyAll">Salin caption + hashtag</button><button class="btn secondary" id="markReady">Tandai siap produksi</button></div></div>
+<aside class="card"><h3>🗂️ Daftar konten</h3><div id="contentList"><div class="item"><b>🐈 Si Oyen Sok Pintar</b><small>Draft cerita • 15 detik</small></div></div><div class="section-head"><h2 style="font-size:15px">Tambah ide baru</h2></div><div class="field"><label>Judul ide</label><input id="ideaTitle" placeholder="Contoh: Suara dari sumur tua"></div><div class="field"><label>Ringkasan cerita</label><textarea id="ideaDesc" placeholder="Ceritakan misteri dan kejutan akhirnya..."></textarea></div><button class="btn secondary" style="width:100%" id="saveIdea">Simpan ide</button><p class="muted" style="margin-top:12px">Ide yang disimpan tersimpan di browser perangkat ini.</p></aside></section>
 
 <section class="card" style="margin-top:16px" id="reelsGenerator">
-<h3>✨ Generator Reels 15 Detik</h3>
-<p class="muted">Buat konsep, alur adegan, dialog, caption, dan prompt video AI yang siap disalin.</p>
+<h3>👁️ Generator Cerita Horor 15 Detik</h3>
+<p class="muted">Rancang cerita horor/mistis, adegan mencekam, narasi, twist, caption, dan prompt Vaideo.</p>
 <div class="workspace" style="grid-template-columns:1fr 1fr">
 <div>
-<div class="field"><label>Karakter hewan</label><select id="genAnimal"><option value="kucing oren">Kucing oren</option><option value="kucing hitam">Kucing hitam</option><option value="anjing kecil">Anjing kecil</option><option value="bebek">Bebek</option><option value="monyet">Monyet</option><option value="kelinci">Kelinci</option></select></div>
-<div class="field"><label>Tema cerita</label><select id="genTheme"><option value="ketahuan mencuri makanan">Ketahuan mencuri makanan</option><option value="salah paham yang lucu">Salah paham yang lucu</option><option value="sok pintar tetapi gagal">Sok pintar tetapi gagal</option><option value="takut pada benda kecil">Takut pada benda kecil</option><option value="bertingkah seperti manusia">Bertingkah seperti manusia</option></select></div>
-<div class="field"><label>Lokasi adegan</label><input id="genPlace" value="dapur rumah yang nyaman"></div>
-<div class="field"><label>Gaya video</label><select id="genStyle"><option value="animasi 3D lucu dan ekspresif">Animasi 3D lucu</option><option value="sinematik realistis">Sinematik realistis</option><option value="kartun cerah dan jenaka">Kartun cerah</option></select></div>
-<button class="btn" id="generateReel" style="width:100%">✨ Buat konsep Reels</button>
+<div class="field"><label>Jenis kisah</label><select id="genAnimal"><option value="horor rumah angker">Rumah angker</option><option value="misteri kos-kosan">Misteri kos-kosan</option><option value="urban legend Indonesia">Urban legend Indonesia</option><option value="horor hutan dan desa terpencil">Hutan dan desa terpencil</option><option value="teror benda pusaka">Benda pusaka</option><option value="kisah penampakan gaib">Penampakan gaib</option></select></div>
+<div class="field"><label>Elemen misteri</label><select id="genTheme"><option value="suara ketukan dari ruangan terkunci">Ketukan dari ruangan terkunci</option><option value="sosok misterius di ujung lorong">Sosok di ujung lorong</option><option value="panggilan suara yang meniru orang terdekat">Suara yang meniru orang terdekat</option><option value="bayangan yang bergerak sendiri">Bayangan bergerak sendiri</option><option value="pesan aneh dari nomor sendiri">Pesan dari nomor sendiri</option><option value="penampakan di cermin">Penampakan di cermin</option></select></div>
+<div class="field"><label>Lokasi kejadian</label><input id="genPlace" value="rumah tua di pinggir desa saat tengah malam"></div>
+<div class="field"><label>Gaya video</label><select id="genStyle"><option value="sinematik horor realistis, gelap dan atmosferik">Sinematik horor realistis</option><option value="found footage, kamera handheld, natural">Found footage</option><option value="animasi 3D horor bergaya dongeng gelap">Animasi 3D horor</option></select></div>
+<button class="btn" id="generateReel" style="width:100%">👁️ Buat konsep horor</button>
 </div>
 <div>
-<div class="field"><label>Hasil konsep & alur adegan</label><div class="scripts" id="genOutput">Isi pilihan di samping, lalu tekan “Buat konsep Reels”.</div></div>
+<div class="field"><label>Hasil konsep & alur adegan</label><div class="scripts" id="genOutput">Pilih jenis kisah dan elemen misteri, lalu tekan “Buat konsep horor”.</div></div>
 <div class="actions"><button class="btn secondary" id="copyPrompt">Salin prompt video AI</button><button class="btn secondary" id="copyGeneratedCaption">Salin caption</button><a class="btn" id="openVaideo" href="https://app2.vaideo.org/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Buka Vaideo AI ↗</a></div>
 <p class="muted" id="genNote" style="margin-top:10px">Generator ini membuat naskah dan prompt. File video belum dirender.</p>
 </div>
 </div>
 </section>
 
-<footer class="bottom">FB Pro Creator Studio • Versi awal dashboard • Integrasi Facebook belum diaktifkan</footer>
+<footer class="bottom">EL Catoo Horor & Misteri • Dashboard kreator • Integrasi Facebook belum diaktifkan</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const starter={title:"🐈 Si Oyen Sok Pintar",desc:"Draft naskah • 15 detik",status:"Siap diproduksi"};
+const starter={title:"👁️ Ketukan dari Kamar Kosong",desc:"Draft cerita horor • 15 detik",status:"Siap diproduksi"};
 let data;
 try{data=JSON.parse(localStorage.getItem("elcatoo-studio")||"null")}catch(e){data=null}
 if(!data||!Array.isArray(data.ideas))data={ideas:[starter],caption:$("caption").value,hashtags:$("hashtags").value};
@@ -68,20 +68,20 @@ $("markReady").onclick=()=>{if(ideas.length){ideas[0].status="Siap diproduksi";p
 
 let generatedPrompt="",generatedCaption="";
 function makeReel(){
- const animal=$("genAnimal").value,theme=$("genTheme").value,place=$("genPlace").value.trim()||"lingkungan rumah",style=$("genStyle").value;
- const title=animal.charAt(0).toUpperCase()+animal.slice(1)+" "+(theme.includes("mencuri")?"Ketahuan!":theme.includes("sok pintar")?"Sok Pintar":theme.includes("takut")?"Penakut": "Bikin Heboh!");
+ const genre=$("genAnimal").value,theme=$("genTheme").value,place=$("genPlace").value.trim()||"tempat terpencil saat tengah malam",style=$("genStyle").value;
+ const title="Misteri "+(theme.includes("ketukan")?"Tiga Ketukan":theme.includes("sosok")?"Sosok di Lorong":theme.includes("suara")?"Suara yang Memanggil":theme.includes("bayangan")?"Bayangan Tanpa Tubuh":theme.includes("pesan")?"Pesan Terakhir":"Pantulan yang Berbeda");
  const beats=[
-  "[0–3 detik] Perlihatkan "+animal+" di "+place+", memperhatikan sesuatu dengan ekspresi penasaran.",
-  "[3–6 detik] "+animal+" mulai melakukan aksi terkait tema: "+theme+". Gerakan dibuat jelas dan lucu.",
-  "[6–9 detik] Ada kejadian tak terduga. Karakter manusia di luar fokus bereaksi: ‘Hei, kamu sedang apa?’",
-  "[9–12 detik] "+animal+" berhenti, menatap kamera dengan wajah polos seolah tidak bersalah.",
-  "[12–15 detik] "+animal+" melakukan punchline lucu lalu kabur/berpose. Teks layar: ‘Ada-ada saja tingkahnya! 😂’"
+  "[0–3 detik] HOOK: "+place+". Suasana sunyi, lampu berkedip, terdengar suara ganjil dari kejauhan.",
+  "[3–6 detik] Tokoh utama menyelidiki sumber suara. Kamera bergerak perlahan mendekat. Elemen misteri: "+theme+".",
+  "[6–9 detik] Suara berbisik tepat di belakang tokoh: “Jangan cari aku…” Musik menegang, tokoh membeku.",
+  "[9–12 detik] Tokoh melihat petunjuk mustahil yang mengungkap bahwa ada sesuatu di dekatnya.",
+  "[12–15 detik] PLOT TWIST: "+theme+" muncul di tempat yang tidak mungkin. Cut to black dengan satu bunyi keras dan teks: “KAMU JUGA MENDENGARNYA?”"
  ];
- const prompt="Buat video vertikal 9:16 berdurasi tepat 15 detik untuk Facebook Reels. Gaya visual: "+style+". Karakter utama: "+animal+" yang konsisten dari awal sampai akhir. Lokasi: "+place+". Tema: "+theme+". Nuansa komedi keluarga, ekspresi wajah kuat, gerakan alami, pencahayaan menarik, tanpa watermark, tanpa teks acak. Alur adegan: "+beats.join(" ")+". Akhiri dengan punchline visual yang mudah dipahami.";
+ const prompt="Buat video cerita horor dan mistis vertikal 9:16 berdurasi tepat 15 detik untuk Facebook Reels EL Catoo. Genre: "+genre+". Lokasi: "+place+". Misteri utama: "+theme+". Gaya visual: "+style+". Atmosfer sangat mencekam, sinematografi profesional, pencahayaan remang, kabut tipis, gerakan kamera halus, desain suara ambience malam dan ketegangan meningkat. Bangun rasa penasaran sejak detik pertama dan akhiri dengan plot twist mengejutkan. Narasi dan subtitle bahasa Indonesia. Cerita fiksi untuk hiburan, tanpa gore, tanpa kekerasan grafis, tanpa watermark, tanpa teks acak. Pertahankan konsistensi tokoh dan lokasi sepanjang video. Alur: "+beats.join(" ");
  generatedPrompt=prompt;
- generatedCaption="Tingkah "+animal+" kalau sudah "+theme+" memang bikin ngakak! 😂🐾 Tonton sampai akhir!\n\n#HewanLucu #VideoLucu #ReelsIndonesia #ELCatoo #FacebookPro";
+ generatedCaption="Jangan lewatkan detik terakhir… berani dengar suara itu sendirian? 👁️🌫️\n\n#CeritaHoror #KisahMisteri #CeritaMistis #HororIndonesia #ELCatoo #ReelsIndonesia";
  $("genOutput").textContent=title+"\n\n"+beats.join("\n")+"\n\nCAPTION\n"+generatedCaption+"\n\nPROMPT VIDEO AI\n"+prompt;
- $("genNote").textContent="Konsep berhasil dibuat. Salin prompt ke layanan pembuat video AI pilihanmu untuk merender MP4.";
+ $("genNote").textContent="Konsep horor berhasil dibuat. Salin prompt ini ke Vaideo untuk merender MP4.";
 }
 $("generateReel").onclick=makeReel;
 $("copyPrompt").onclick=async()=>{if(!generatedPrompt){makeReel()}try{await navigator.clipboard.writeText(generatedPrompt);$("copyPrompt").textContent="Prompt tersalin ✓"}catch(e){alert("Salin prompt dari hasil konsep secara manual.")}};
