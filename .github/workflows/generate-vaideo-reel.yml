@@ -48,7 +48,6 @@ jobs:
                 prompt: process.env.PROMPT,
                 duration_sec: Number(process.env.DURATION),
                 aspect_ratio: '9:16',
-                language: 'id',
                 subtitles: true
               })
             });
