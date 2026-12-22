@@ -19,6 +19,26 @@
 [9–12 detik] Oyen memasang wajah polos, tetapi ikan masih terlihat di mulutnya.
 [12–15 detik] Oyen kabur! Teks layar: “Kalau bukan dia, siapa lagi? 😂”</div><div class="field"><label>Caption</label><textarea id="caption">Ketika ketahuan mencuri ikan, tapi masih berusaha terlihat tidak bersalah 😂🐟 Si Oyen memang punya seribu alasan!</textarea></div><div class="field"><label>Hashtag</label><input id="hashtags" value="#KucingOren #KucingLucu #HewanLucu #ReelsIndonesia #FacebookPro"></div><div class="actions"><button class="btn" id="copyAll">Salin caption + hashtag</button><button class="btn secondary" id="markReady">Tandai siap produksi</button></div></div>
 <aside class="card"><h3>🗂️ Daftar konten</h3><div id="contentList"><div class="item"><b>🐈 Si Oyen Sok Pintar</b><small>Draft naskah • 15 detik</small></div></div><div class="section-head"><h2 style="font-size:15px">Tambah ide baru</h2></div><div class="field"><label>Judul ide</label><input id="ideaTitle" placeholder="Contoh: Kucing takut timun"></div><div class="field"><label>Ringkasan cerita</label><textarea id="ideaDesc" placeholder="Ceritakan adegan lucunya..."></textarea></div><button class="btn secondary" style="width:100%" id="saveIdea">Simpan ide</button><p class="muted" style="margin-top:12px">Ide yang disimpan tersimpan di browser perangkat ini.</p></aside></section>
+
+<section class="card" style="margin-top:16px" id="reelsGenerator">
+<h3>✨ Generator Reels 15 Detik</h3>
+<p class="muted">Buat konsep, alur adegan, dialog, caption, dan prompt video AI yang siap disalin.</p>
+<div class="workspace" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="field"><label>Karakter hewan</label><select id="genAnimal"><option value="kucing oren">Kucing oren</option><option value="kucing hitam">Kucing hitam</option><option value="anjing kecil">Anjing kecil</option><option value="bebek">Bebek</option><option value="monyet">Monyet</option><option value="kelinci">Kelinci</option></select></div>
+<div class="field"><label>Tema cerita</label><select id="genTheme"><option value="ketahuan mencuri makanan">Ketahuan mencuri makanan</option><option value="salah paham yang lucu">Salah paham yang lucu</option><option value="sok pintar tetapi gagal">Sok pintar tetapi gagal</option><option value="takut pada benda kecil">Takut pada benda kecil</option><option value="bertingkah seperti manusia">Bertingkah seperti manusia</option></select></div>
+<div class="field"><label>Lokasi adegan</label><input id="genPlace" value="dapur rumah yang nyaman"></div>
+<div class="field"><label>Gaya video</label><select id="genStyle"><option value="animasi 3D lucu dan ekspresif">Animasi 3D lucu</option><option value="sinematik realistis">Sinematik realistis</option><option value="kartun cerah dan jenaka">Kartun cerah</option></select></div>
+<button class="btn" id="generateReel" style="width:100%">✨ Buat konsep Reels</button>
+</div>
+<div>
+<div class="field"><label>Hasil konsep & alur adegan</label><div class="scripts" id="genOutput">Isi pilihan di samping, lalu tekan “Buat konsep Reels”.</div></div>
+<div class="actions"><button class="btn secondary" id="copyPrompt">Salin prompt video AI</button><button class="btn secondary" id="copyGeneratedCaption">Salin caption</button></div>
+<p class="muted" id="genNote" style="margin-top:10px">Generator ini membuat naskah dan prompt. File video belum dirender.</p>
+</div>
+</div>
+</section>
+
 <footer class="bottom">FB Pro Creator Studio • Versi awal dashboard • Integrasi Facebook belum diaktifkan</footer>
 </main>
 <script>
@@ -45,5 +65,27 @@ $("copyScript").onclick=async()=>{try{await navigator.clipboard.writeText($("scr
 $("copyAll").onclick=async()=>{try{await navigator.clipboard.writeText($("caption").value+"\n\n"+$("hashtags").value);$("copyAll").textContent="Tersalin ✓"}catch(e){alert("Fitur salin tidak tersedia di browser ini.")}};
 $("caption").addEventListener("input",persist);$("hashtags").addEventListener("input",persist);
 $("markReady").onclick=()=>{if(ideas.length){ideas[0].status="Siap diproduksi";persist();update();alert("Konten ditandai siap diproduksi. Video belum dibuat atau dipublikasikan.")}};
+
+let generatedPrompt="",generatedCaption="";
+function makeReel(){
+ const animal=$("genAnimal").value,theme=$("genTheme").value,place=$("genPlace").value.trim()||"lingkungan rumah",style=$("genStyle").value;
+ const title=animal.charAt(0).toUpperCase()+animal.slice(1)+" "+(theme.includes("mencuri")?"Ketahuan!":theme.includes("sok pintar")?"Sok Pintar":theme.includes("takut")?"Penakut": "Bikin Heboh!");
+ const beats=[
+  "[0–3 detik] Perlihatkan "+animal+" di "+place+", memperhatikan sesuatu dengan ekspresi penasaran.",
+  "[3–6 detik] "+animal+" mulai melakukan aksi terkait tema: "+theme+". Gerakan dibuat jelas dan lucu.",
+  "[6–9 detik] Ada kejadian tak terduga. Karakter manusia di luar fokus bereaksi: ‘Hei, kamu sedang apa?’",
+  "[9–12 detik] "+animal+" berhenti, menatap kamera dengan wajah polos seolah tidak bersalah.",
+  "[12–15 detik] "+animal+" melakukan punchline lucu lalu kabur/berpose. Teks layar: ‘Ada-ada saja tingkahnya! 😂’"
+ ];
+ const prompt="Buat video vertikal 9:16 berdurasi tepat 15 detik untuk Facebook Reels. Gaya visual: "+style+". Karakter utama: "+animal+" yang konsisten dari awal sampai akhir. Lokasi: "+place+". Tema: "+theme+". Nuansa komedi keluarga, ekspresi wajah kuat, gerakan alami, pencahayaan menarik, tanpa watermark, tanpa teks acak. Alur adegan: "+beats.join(" ")+". Akhiri dengan punchline visual yang mudah dipahami.";
+ generatedPrompt=prompt;
+ generatedCaption="Tingkah "+animal+" kalau sudah "+theme+" memang bikin ngakak! 😂🐾 Tonton sampai akhir!\n\n#HewanLucu #VideoLucu #ReelsIndonesia #ELCatoo #FacebookPro";
+ $("genOutput").textContent=title+"\n\n"+beats.join("\n")+"\n\nCAPTION\n"+generatedCaption+"\n\nPROMPT VIDEO AI\n"+prompt;
+ $("genNote").textContent="Konsep berhasil dibuat. Salin prompt ke layanan pembuat video AI pilihanmu untuk merender MP4.";
+}
+$("generateReel").onclick=makeReel;
+$("copyPrompt").onclick=async()=>{if(!generatedPrompt){makeReel()}try{await navigator.clipboard.writeText(generatedPrompt);$("copyPrompt").textContent="Prompt tersalin ✓"}catch(e){alert("Salin prompt dari hasil konsep secara manual.")}};
+$("copyGeneratedCaption").onclick=async()=>{if(!generatedCaption){makeReel()}try{await navigator.clipboard.writeText(generatedCaption);$("copyGeneratedCaption").textContent="Caption tersalin ✓"}catch(e){alert("Salin caption dari hasil konsep secara manual.")}};
+
 update();
 </script></body></html>
